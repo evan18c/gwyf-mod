@@ -9,7 +9,7 @@ public class ModReuseLastShot : MonoBehaviour {
     public ModReuseLastShot(IntPtr ptr) : base(ptr) {}
 
     // Private Static Variables
-    private static Rect windowRect = new Rect(1000, 400, 250, 150);
+    private static Rect windowRect = new Rect(1060, 700, 250, 150);
     
     // Public Static Variables
     public static float lastPower = 0f;

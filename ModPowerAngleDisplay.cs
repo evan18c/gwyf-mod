@@ -8,7 +8,7 @@ public class ModPowerAngleDisplay : MonoBehaviour {
     public ModPowerAngleDisplay(IntPtr ptr) : base(ptr) {}
 
     // Private Static Variables
-    private static Rect windowRect = new Rect(600, 600, 250, 75);
+    private static Rect windowRect = new Rect(500, 800, 250, 75);
     private static bool initialized = false;
     private static User user;
 

@@ -1,4 +1,7 @@
+.vscode/
 bin/
 obj/
+scripts/
 MyFirstPlugin.csproj
 todo.txt
+.editorconfig

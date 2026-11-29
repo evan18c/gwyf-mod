@@ -14,7 +14,7 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
 
     // Mod
     private static bool initialized = false;
-    private static Rect windowRect = new Rect(600, 600, 250, 500);
+    private static Rect windowRect = new Rect(1070, 90, 250, 500);
 
     // Objects
     private static GhostBallManager[] ghosts;
@@ -64,9 +64,9 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
                     // If idle, reset and shoot again with more power
                     if (IsGhostBallIdle(ghosts[i])) {
 
-                        // Track whether the ball landed in the hole or not
+                        // Track distance to hole
                         if (ghosts[i].Power > 0.0f) {
-                            sb.AppendLine($"{ghosts[i].Angle} {ghosts[i].Power} {IsGhostBallInHole(ghosts[i])}");
+                            sb.AppendLine($"{ghosts[i].Angle} {ghosts[i].Power} {DistanceToHole(ghosts[i])}");
                         }
 
                         // Normal Behaviour
@@ -109,7 +109,7 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
 
     void OnGUI() {
         if (State.isInGame && State.isPaused) {
-            windowRect = GUI.Window(1006, windowRect, (GUI.WindowFunction)DrawWindow, "Hole In One Finder");
+            windowRect = GUI.Window(1006, windowRect, (GUI.WindowFunction)DrawWindow, "Hole Analyzer");
         }
     }
 
@@ -247,5 +247,27 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
             }
         }
         return false;
+    }
+
+    // Helper Function
+    static float DistanceToHole(GhostBallManager ghost) {
+        float min = Mathf.Infinity;
+        for (int i=0; i<holes.Length; i++) {
+            Vector3 closestPoint = holes[i].GetComponent<Collider>().ClosestPoint(ghost.GhostBall.transform.position);
+            min = Mathf.Min(min, Vector3.Distance(closestPoint, ghost.GhostBall.transform.position));
+        }
+        return min;
+    }
+
+    static float DistanceToHole2(GameObject obj) {
+        float min = Mathf.Infinity;
+        for (int i=0; i<holes.Length; i++) {
+            Vector3 closestPoint = holes[i].GetComponent<Collider>().ClosestPoint(obj.transform.position);
+            min = Mathf.Min(min, Vector3.Distance(closestPoint, obj.transform.position));
+            if (min <= 0.01f) {
+                Debug.Log($"i value: {i}");
+            }
+        }
+        return min;
     }
 }

@@ -8,7 +8,7 @@ public class ModPowerBypass : MonoBehaviour {
     public ModPowerBypass(IntPtr ptr) : base(ptr) {}
 
     // Private Static Variables
-    private static Rect windowRect = new Rect(400, 400, 250, 75);
+    private static Rect windowRect = new Rect(520, 220, 250, 75);
     private static float sliderValue = 1.0f;
 
     void OnGUI() {

@@ -8,7 +8,7 @@ public class ModResetBypass : MonoBehaviour {
     public ModResetBypass(IntPtr ptr) : base(ptr) {}
 
     // Private Static Variables
-    private static Rect windowRect = new Rect(700, 400, 250, 75);
+    private static Rect windowRect = new Rect(520, 320, 250, 75);
 
     void OnGUI() {
         if (State.isInGame && State.isPaused) {

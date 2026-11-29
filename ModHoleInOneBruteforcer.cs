@@ -12,7 +12,7 @@ public class ModHoleInOneBruteforcer : MonoBehaviour {
 
     // Mod
     private static bool initialized = false;
-    private static Rect windowRect = new Rect(400, 600, 250, 600);
+    private static Rect windowRect = new Rect(1340, 40, 250, 600);
 
     // Objects
     private static GhostBallManager[] ghosts;
