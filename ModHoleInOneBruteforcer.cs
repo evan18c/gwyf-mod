@@ -245,12 +245,21 @@ public class ModHoleInOneBruteforcer : MonoBehaviour {
 
     // Helper Function
     static bool IsGhostBallInHole(GhostBallManager ghost) {
+        return (DistanceToHole(ghost) <= 0.07);
+    }
+
+    // Helper Function
+    static float DistanceToHole(GhostBallManager ghost) {
+        float min = Mathf.Infinity;
         for (int i=0; i<holes.Length; i++) {
-            if (holes[i].GetComponent<Collider>().bounds.Contains(ghost.GhostBall.transform.position)) {
-                return true;
-            }
+            Collider holeCollider = holes[i].GetComponent<Collider>();
+            bool enabled = holeCollider.enabled;
+            holeCollider.enabled = true;
+            Vector3 closestPoint = holes[i].GetComponent<Collider>().ClosestPoint(ghost.GhostBall.transform.position);
+            holeCollider.enabled = enabled;
+            min = Mathf.Min(min, Vector3.Distance(closestPoint, ghost.GhostBall.transform.position));
         }
-        return false;
+        return min;
     }
 }
 
