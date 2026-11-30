@@ -277,6 +277,9 @@ public class GhostBallManager {
     public Rigidbody rb;
     public SphereCollider sc;
 
+    // Stats Fields
+    public float Time;
+
     public GhostBallManager(GameObject GhostBall, float Power, float Angle) {
         this.GhostBall = GhostBall;
         this.Power = Power;

@@ -66,7 +66,7 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
 
                         // Track distance to hole
                         if (ghosts[i].Power > 0.0f) {
-                            sb.AppendLine($"{ghosts[i].Angle} {ghosts[i].Power} {DistanceToHole(ghosts[i])}");
+                            sb.AppendLine($"{ghosts[i].Angle} {ghosts[i].Power} {DistanceToHole(ghosts[i])} {Time.time - ghosts[i].Time}");
                         }
 
                         // Normal Behaviour
@@ -76,6 +76,7 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
                         ghosts[i].rb.angularVelocity = Vector3.zero;
                         if (ghosts[i].Power <= maxPower) {
                             ShootGhostBall(ghosts[i], ghosts[i].Power, ghosts[i].Angle);
+                            ghosts[i].Time = Time.time;
                             totalShots++;
                         } else {
                             ghosts[i].Done = true;
