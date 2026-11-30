@@ -253,20 +253,12 @@ public class ModHoleInOneAnalysis : MonoBehaviour {
     static float DistanceToHole(GhostBallManager ghost) {
         float min = Mathf.Infinity;
         for (int i=0; i<holes.Length; i++) {
+            Collider holeCollider = holes[i].GetComponent<Collider>();
+            bool enabled = holeCollider.enabled;
+            holeCollider.enabled = true;
             Vector3 closestPoint = holes[i].GetComponent<Collider>().ClosestPoint(ghost.GhostBall.transform.position);
+            holeCollider.enabled = enabled;
             min = Mathf.Min(min, Vector3.Distance(closestPoint, ghost.GhostBall.transform.position));
-        }
-        return min;
-    }
-
-    static float DistanceToHole2(GameObject obj) {
-        float min = Mathf.Infinity;
-        for (int i=0; i<holes.Length; i++) {
-            Vector3 closestPoint = holes[i].GetComponent<Collider>().ClosestPoint(obj.transform.position);
-            min = Mathf.Min(min, Vector3.Distance(closestPoint, obj.transform.position));
-            if (min <= 0.01f) {
-                Debug.Log($"i value: {i}");
-            }
         }
         return min;
     }

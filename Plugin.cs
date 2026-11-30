@@ -19,6 +19,9 @@ public class Plugin : BasePlugin {
         // State Manager
         AddComponent<State>();
 
+        // Animation Manager
+        AddComponent<AnimationManager>();
+
         // Mods
         AddComponent<ModPowerBypass>();
         AddComponent<ModResetBypass>();
