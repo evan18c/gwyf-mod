@@ -1,5 +1,5 @@
 # Golf With Your Friends Mods
-Repository for my mods and findings for GWYF.<br>
+Repository for my mods and findings in GWYF.<br>
 This project is a work in progress, so it's subject to change.
 
 ## Technical Details
