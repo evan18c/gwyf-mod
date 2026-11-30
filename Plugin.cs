@@ -29,6 +29,7 @@ public class Plugin : BasePlugin {
         AddComponent<ModHoleInOneBruteforcer>();
         AddComponent<ModPowerAngleDisplay>();
         AddComponent<ModHoleInOneAnalysis>();
+        AddComponent<ModExactShot>();
 
         // Patches
         Harmony.CreateAndPatchAll(typeof(CheckForBallHitPatch));

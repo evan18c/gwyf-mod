@@ -20,6 +20,11 @@ public class AnimationManager : MonoBehaviour {
         }
     }
 
+    public static void Zero() {
+        foreach (AnimatedObject ao in animatedObjects) {
+            ao.SetAnimationPosition(0f);
+        }
+    }
 }
 
 // Manages all moving and animated objects
@@ -40,6 +45,11 @@ public class AnimatedObject {
     public void SetAnimationPosition(float position) {
         if (aoType == 1) {
 
+            if (sr.rb == null) {
+                return;
+            }
+
+            // yeah i found the issue here, these rotations are quaternions not euler angles, so fix that shit when ur not sleepy
             float newRotX = sr.rb.rotation.x;
             if (sr.m_rotSpeed.x > 0f) {
                 newRotX = sr.m_rotSpeed.x * position;
